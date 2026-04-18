@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+<head>
+    <title>Fake Review Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Fake Review Detector 🎯</h1>
+    <p class="subtitle">
+        Analyze whether a review is genuine or fake using AI
+    </p>
+
+    <form action="/predict" method="post">
+        <textarea class="input" name="review" placeholder="Example: This product is amazing and worth buying...">{{ user_input }}</textarea>
+        <button type="submit">Analyze Review 🔍</button>
+    </form>
+
+    {% if prediction_text is not none %}
+        <div class="result {{ 'genuine' if 'Genuine' in prediction_text else 'fake' }}">
+            <p>{{ prediction_text }}</p>
+            <small>Confidence: {{ confidence }}%</small><br>
+            <small>{{ note }}</small>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
